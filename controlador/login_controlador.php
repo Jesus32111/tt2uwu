@@ -12,32 +12,29 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 
-    $conexion = obtenerConexion();
+    $conexion = get_db_connection();
 
     $stmt = $conexion->prepare("SELECT * FROM usuarios WHERE correo = ?");
-    $stmt->execute([$correo]);
-    $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+    $stmt->bind_param("s", $correo);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $usuario = $result->fetch_assoc();
 
     if ($usuario) {
-        // Compara la contraseña encriptada
         $hash = hash('sha256', $contrasena);
         if ($hash === $usuario['contrasena']) {
-            $_SESSION['usuario'] = [
-                'id' => $usuario['id'],
-                'nombre' => $usuario['nombre'],
-                'correo' => $usuario['correo'],
-                'rol' => $usuario['rol']
-            ];
-
-            header("Location: ../../index.php");
+            $_SESSION['usuario'] = $usuario;
+            header("Location: ../index.php");
             exit;
         } else {
-            $_SESSION['error'] = "Contraseña incorrecta.";
+            $_SESSION['error'] = "La contraseña es incorrecta. Por favor, inténtelo de nuevo.";
         }
     } else {
-        $_SESSION['error'] = "El usuario no existe.";
+        $_SESSION['error'] = "No se encontró ninguna cuenta con ese correo electrónico.";
     }
 
+    $stmt->close();
+    $conexion->close();
     header("Location: ../vista/pages/login.php");
     exit;
 }

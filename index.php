@@ -19,8 +19,10 @@ if ($action === 'contact') {
         'contact' => BASE_PATH . '/vista/pages/contact.php',
         'citas' => BASE_PATH . '/vista/pages/citas.php',
     ];
-    
+
     if ($page === 'citas') {
+        require_once BASE_PATH . '/controlador/auth_controlador.php';
+        require_admin();
         include BASE_PATH . '/controlador/citas_controlador.php';
     }
 

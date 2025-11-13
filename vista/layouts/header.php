@@ -64,7 +64,7 @@ if (session_status() === PHP_SESSION_NONE) {
                         <li><a href="?page=products" class="<?php echo (isset($currentPage) && $currentPage === 'products') ? 'active' : ''; ?>">Productos</a></li>
                         <li><a href="?page=contact" class="<?php echo (isset($currentPage) && $currentPage === 'contact') ? 'active' : ''; ?>">Contacto</a></li>
 
-                        <?php if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin'): ?>
+                        <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] === 'admin'): ?>
                             <li><a href="?page=citas" class="<?php echo (isset($currentPage) && $currentPage === 'citas') ? 'active' : ''; ?>">Citas</a></li>
                         <?php endif; ?>
                     </ul>
@@ -72,7 +72,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
                 <div class="header-actions">
                     <?php if (isset($_SESSION['usuario'])): ?>
-                        <span class="me-3 text-white">Hola, <?php echo htmlspecialchars($_SESSION['nombre']); ?></span>
+                        <span class="me-3 text-white">Hola, <?php echo htmlspecialchars($_SESSION['usuario']['nombre']); ?></span>
                         <a href="logout.php" class="btn btn-danger">Cerrar sesión</a>
                     <?php else: ?>
                         <a href="vista/pages/login.php" class="btn btn-primary">Login</a>

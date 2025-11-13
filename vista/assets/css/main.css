@@ -1,4 +1,4 @@
-  :root {
+:root {
     --primary-color: #2c7a7b;
     --primary-dark: #234e52;
     --secondary-color: #4a5568;
@@ -80,8 +80,8 @@
     line-height: 1.7;
   }
 
-  a {
-    text-decoration: none;
+  a, a:hover, a:focus, a:active {
+    text-decoration: none !important;
     color: var(--primary-color);
     transition: color 0.3s ease;
   }
@@ -181,8 +181,9 @@
 
   .header-main .container {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    text-align: center;
   }
 
   .logo {
