@@ -181,9 +181,22 @@
 
   .header-main .container {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    text-align: center;
+  }
+
+  .header-group {
+    flex: 1;
+  }
+
+  .header-group-center {
+    display: flex;
+    justify-content: center;
+  }
+
+  .header-group:last-child {
+    display: flex;
+    justify-content: flex-end;
   }
 
   .logo {

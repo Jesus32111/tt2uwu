@@ -16,7 +16,7 @@ $currentPage = 'home';
             Tu mascota merece el mejor cuidado y atención especializada.
         </p>
         <div class="hero-buttons">
-            <a href="/cita-online" class="btn btn-primary btn-large">Reservar Cita</a>
+            <a href="http://localhost/prueben3/index.php?page=contact" class="btn btn-primary btn-large">Reservar Cita</a>
             <a href="/productos" class="btn btn-secondary btn-large">Ver Productos</a>
         </div>
         </div>

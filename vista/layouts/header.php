@@ -49,34 +49,40 @@ if (session_status() === PHP_SESSION_NONE) {
 
         <div class="header-main">
             <div class="container">
-                <a href="/" class="logo">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
-                        <path d="M8 10.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5S8 11.33 8 10.5zm5 0c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5z"/>
-                        <path d="M12 17.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
-                    </svg>
-                    Clini<span>Vet</span>
-                </a>
+                <div class="header-group">
+                    <a href="http://localhost/prueben3/index.php?page=home" class="logo">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                            <path d="M8 10.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5S8 11.33 8 10.5zm5 0c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5z"/>
+                            <path d="M12 17.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                        </svg>
+                        Clini<span>Vet</span>
+                    </a>
+                </div>
 
-                <nav>
-                    <ul class="nav-menu">
-                        <li><a href="?page=home" class="<?php echo (isset($currentPage) && $currentPage === 'home') ? 'active' : ''; ?>">Inicio</a></li>
-                        <li><a href="?page=products" class="<?php echo (isset($currentPage) && $currentPage === 'products') ? 'active' : ''; ?>">Productos</a></li>
-                        <li><a href="?page=contact" class="<?php echo (isset($currentPage) && $currentPage === 'contact') ? 'active' : ''; ?>">Contacto</a></li>
+                <div class="header-group header-group-center">
+                    <nav>
+                        <ul class="nav-menu">
+                            <li><a href="?page=home" class="<?php echo (isset($currentPage) && $currentPage === 'home') ? 'active' : ''; ?>">Inicio</a></li>
+                            <li><a href="?page=products" class="<?php echo (isset($currentPage) && $currentPage === 'products') ? 'active' : ''; ?>">Productos</a></li>
+                            <li><a href="?page=contact" class="<?php echo (isset($currentPage) && $currentPage === 'contact') ? 'active' : ''; ?>">Contacto</a></li>
 
-                        <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] === 'admin'): ?>
-                            <li><a href="?page=citas" class="<?php echo (isset($currentPage) && $currentPage === 'citas') ? 'active' : ''; ?>">Citas</a></li>
+                            <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] === 'admin'): ?>
+                                <li><a href="?page=citas" class="<?php echo (isset($currentPage) && $currentPage === 'citas') ? 'active' : ''; ?>">Citas</a></li>
+                            <?php endif; ?>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="header-group">
+                    <div class="header-actions">
+                        <?php if (isset($_SESSION['usuario'])): ?>
+                            <span class="me-3 text-white">Hola, <?php echo htmlspecialchars($_SESSION['usuario']['nombre']); ?></span>
+                            <a href="logout.php" class="btn btn-danger">Cerrar sesión</a>
+                        <?php else: ?>
+                            <a href="vista/pages/login.php" class="btn btn-primary">Login</a>
                         <?php endif; ?>
-                    </ul>
-                </nav>
-
-                <div class="header-actions">
-                    <?php if (isset($_SESSION['usuario'])): ?>
-                        <span class="me-3 text-white">Hola, <?php echo htmlspecialchars($_SESSION['usuario']['nombre']); ?></span>
-                        <a href="logout.php" class="btn btn-danger">Cerrar sesión</a>
-                    <?php else: ?>
-                        <a href="vista/pages/login.php" class="btn btn-primary">Login</a>
-                    <?php endif; ?>
+                    </div>
                 </div>
             </div>
         </div>
