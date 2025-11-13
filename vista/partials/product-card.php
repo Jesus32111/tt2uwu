@@ -14,7 +14,7 @@
         <div class="product-footer">
             <div class="product-price">
                 <span class="product-price-label">Precio</span>
-                <?php echo number_format($product['price'], 2); ?> €
+                S/. <?php echo number_format($product['price'], 2); ?>
             </div>
             <a href="/producto/<?php echo $product['id']; ?>" class="btn-add-cart">Ver Detalle</a>
         </div>

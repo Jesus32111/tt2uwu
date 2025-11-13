@@ -88,7 +88,7 @@ $product = [
                         <span><?php echo $product['rating']; ?> (<?php echo $product['reviews']; ?> valoraciones)</span>
                     </div>
 
-                    <div class="product-detail-price"><?php echo number_format($product['price'], 2); ?> €</div>
+                    S/.<div class="product-detail-price"><?php echo number_format($product['price'], 2); ?> </div>
 
                     <div class="product-detail-description">
                         <p><?php echo htmlspecialchars($product['description']); ?></p>
